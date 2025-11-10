@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réseau de Concepts - Sources d'Énergie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+        
+        .objectif {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            padding: 15px;
+            background: #edf2f7;
+            border-radius: 10px;
+        }
+        
+        .schema-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .categorie {
+            flex: 1;
+            padding: 30px;
+            border-radius: 15px;
+            border: 4px solid;
+            position: relative;
+        }
+        
+        .renouvelable {
+            background: linear-gradient(135deg, #e0f7e9 0%, #c3f0d3 100%);
+            border-color: #48bb78;
+        }
+        
+        .non-renouvelable {
+            background: linear-gradient(135deg, #ffe8e8 0%, #ffd4d4 100%);
+            border-color: #f56565;
+        }
+        
+        .categorie h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .renouvelable h2 {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .non-renouvelable h2 {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        .source {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .source:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .source h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+        
+        .renouvelable .source h3 {
+            background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .non-renouvelable .source h3 {
+            background: linear-gradient(90deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .avantage, .inconvenient {
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .avantage {
+            background: linear-gradient(135deg, #90EE90 0%, #7FD87F 100%);
+            color: #1a5928;
+            border: 2px solid #48bb78;
+        }
+        
+        .inconvenient {
+            background: linear-gradient(135deg, #FFB6B6 0%, #FFA0A0 100%);
+            color: #8b1a1a;
+            border: 2px solid #f56565;
+        }
+        
+        .detail-box {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #4299e1;
+        }
+        
+        .detail-box strong {
+            color: #2b6cb0;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .detail-box ul {
+            margin-left: 20px;
+            color: #4a5568;
+        }
+        
+        .detail-box li {
+            margin: 5px 0;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px dashed #1890ff;
+            font-size: 3em;
+        }
+        
+        .legende {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            border-radius: 15px;
+            border: 3px solid #f39c12;
+        }
+        
+        .legende h3 {
+            color: #d68910;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .legende-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .legende-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .legende-shape {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .rect {
+            border-radius: 5px;
+        }
+        
+        .cloud {
+            border-radius: 50%;
+        }
+        
+        .circle {
+            border-radius: 50%;
+        }
+        
+        @media (max-width: 1200px) {
+            .schema-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Réseau de Concepts - Sources d'Énergie</h1>
+        <div class="objectif">
+            <strong>Objectif :</strong> Savoir distinguer les différentes sources d'énergie provenant de deux catégories : renouvelable et non renouvelable
+        </div>
+        
+        <div class="schema-container">
+            <!-- ÉNERGIES RENOUVELABLES -->
+            <div class="categorie renouvelable">
+                <h2>♻️ ÉNERGIES RENOUVELABLES</h2>
+                
+                <!-- SOLAIRE -->
+                <div class="source">
+                    <h3>☀️ ÉNERGIE SOLAIRE</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Inépuisable, propre, pas d'émissions de CO2
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Dépend de l'ensoleillement, production intermittente
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Panneaux solaires photovoltaïques</li>
+                                <li>Centrales solaires thermiques</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">🔆📱</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Onduleurs (convertissent DC en AC)</li>
+                                <li>Systèmes de stockage par batteries</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Réseau électrique local</li>
+                                <li>Lignes haute tension</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ÉOLIENNE -->
+                <div class="source">
+                    <h3>💨 ÉNERGIE ÉOLIENNE</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Propre, renouvelable, faible empreinte au sol
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Production variable, impact sur les oiseaux, bruit
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Éoliennes terrestres</li>
+                                <li>Parcs éoliens en mer (offshore)</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">🌬️⚡</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Générateurs dans les éoliennes</li>
+                                <li>Transformateurs électriques</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Câbles souterrains</li>
+                                <li>Réseau de distribution électrique</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- HYDROÉLECTRIQUE -->
+                <div class="source">
+                    <h3>💧 ÉNERGIE HYDROÉLECTRIQUE</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Production stable, stockage possible, longue durée de vie
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Impact sur écosystèmes aquatiques, déplacement populations
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Barrages hydroélectriques</li>
+                                <li>Centrales au fil de l'eau</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">🌊⚡</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Turbines hydrauliques</li>
+                                <li>Alternateurs</li>
+                                <li>Transformateurs</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Lignes haute tension</li>
+                                <li>Postes de distribution</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BIOMASSE -->
+                <div class="source">
+                    <h3>🌾 ÉNERGIE DE BIOMASSE</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Valorise les déchets, bilan carbone neutre
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Émissions de particules, compétition avec agriculture alimentaire
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité et carburant (bioéthanol, biodiesel)
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Cultures énergétiques (maïs, canne à sucre)</li>
+                                <li>Collecte de déchets organiques</li>
+                                <li>Exploitation forestière</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">🌱⛽</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Usines de biogaz (méthanisation)</li>
+                                <li>Raffineries de biocarburants</li>
+                                <li>Centrales de combustion</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Camions-citernes pour biocarburants</li>
+                                <li>Gazoducs pour biogaz</li>
+                                <li>Réseau électrique</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉNERGIES NON RENOUVELABLES -->
+            <div class="categorie non-renouvelable">
+                <h2>⛽ ÉNERGIES NON RENOUVELABLES</h2>
+                
+                <!-- PÉTROLE -->
+                <div class="source">
+                    <h3>🛢️ PÉTROLE</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Haute densité énergétique, transport facile, infrastructure existante
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Émissions CO2, pollution, ressource épuisable, marées noires
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Carburant (essence, diesel, kérosène)
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Plateformes de forage (terrestres et offshore)</li>
+                                <li>Puits de pétrole</li>
+                                <li>Sites d'extraction</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">🏭🚗</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Raffineries de pétrole</li>
+                                <li>Unités de distillation</li>
+                                <li>Usines pétrochimiques</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Oléoducs</li>
+                                <li>Navires pétroliers (tankers)</li>
+                                <li>Camions-citernes</li>
+                                <li>Trains-citernes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- GAZ NATUREL -->
+                <div class="source">
+                    <h3>🔥 GAZ NATUREL</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Moins polluant que charbon/pétrole, combustion efficace
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Émissions CO2, fuites de méthane, ressource limitée
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité et carburant (chauffage, véhicules GNC)
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Puits de gaz</li>
+                                <li>Plateformes offshore</li>
+                                <li>Extraction par fracturation hydraulique</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">🔥💡</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Usines de liquéfaction (GNL)</li>
+                                <li>Centrales thermiques à gaz</li>
+                                <li>Stations de compression</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Gazoducs</li>
+                                <li>Méthaniers (navires GNL)</li>
+                                <li>Camions de transport de gaz</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CHARBON -->
+                <div class="source">
+                    <h3>⚫ CHARBON</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Abondant, coût faible, technologie éprouvée
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Très polluant, émissions CO2 élevées, dangers miniers
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité (principalement)
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Mines à ciel ouvert</li>
+                                <li>Mines souterraines</li>
+                                <li>Carrières</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">⛏️💡</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Centrales thermiques à charbon</li>
+                                <li>Chaudières industrielles</li>
+                                <li>Cokeries (sidérurgie)</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Trains de marchandises</li>
+                                <li>Camions lourds</li>
+                                <li>Navires vraquiers</li>
+                                <li>Convoyeurs à bande</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NUCLÉAIRE -->
+                <div class="source">
+                    <h3>☢️ ÉNERGIE NUCLÉAIRE</h3>
+                    <div class="info-grid">
+                        <div class="avantage">
+                            ✅ <strong>Avantage:</strong> Production massive stable, pas d'émissions CO2 directes
+                        </div>
+                        <div class="inconvenient">
+                            ❌ <strong>Inconvénient:</strong> Déchets radioactifs, risques d'accidents, coût élevé
+                        </div>
+                        <div class="detail-box">
+                            <strong>⚡ Utilisation:</strong> Électricité
+                        </div>
+                        <div class="detail-box">
+                            <strong>🏗️ Infrastructure d'exploitation:</strong>
+                            <ul>
+                                <li>Mines d'uranium</li>
+                                <li>Enrichissement de l'uranium</li>
+                                <li>Production de combustible</li>
+                            </ul>
+                        </div>
+                        <div class="image-placeholder">⚛️💡</div>
+                        <div class="detail-box">
+                            <strong>⚙️ Infrastructure de transformation:</strong>
+                            <ul>
+                                <li>Centrales nucléaires (réacteurs)</li>
+                                <li>Générateurs de vapeur</li>
+                                <li>Turbines à vapeur</li>
+                                <li>Alternateurs</li>
+                            </ul>
+                        </div>
+                        <div class="detail-box">
+                            <strong>🚛 Infrastructure de transport:</strong>
+                            <ul>
+                                <li>Réseau électrique haute tension</li>
+                                <li>Transport spécialisé pour combustible/déchets</li>
+                                <li>Conteneurs sécurisés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LÉGENDE -->
+        <div class="legende">
+            <h3>📋 Légende des Formes et Couleurs</h3>
+            <div class="legende-grid">
+                <div class="legende-item">
+                    <div class="legende-shape rect" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">▭</div>
+                    <span><strong>Rectangle vert:</strong> Catégorie renouvelable</span>
+                </div>
+                <div class="legende-item">
+                    <div class="legende-shape rect" style="background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);">▭</div>
+                    <span><strong>Rectangle rouge:</strong> Catégorie non renouvelable</span>
+                </div>
+                <div class="legende-item">
+                    <div class="legende-shape cloud" style="background: linear-gradient(135deg, #90EE90 0%, #7FD87F 100%);">☁</div>
+                    <span><strong>Nuage vert:</strong> Avantages</span>
+                </div>
+                <div class="legende-item">
+                    <div class="legende-shape circle" style="background: linear-gradient(135deg, #FFB6B6 0%, #FFA0A0 100%);">●</div>
+                    <span><strong>Cercle rouge:</strong> Inconvénients</span>
+                </div>
+                <div class="legende-item">
+                    <div class="legende-shape rect" style="background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); color: #1890ff;">📦</div>
+                    <span><strong>Boîtes bleues:</strong> Détails techniques</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
